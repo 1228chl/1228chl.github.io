@@ -86,3 +86,15 @@ h6::before {
   -webkit-animation: ccc 6s linear infinite;
   animation: ccc 6s linear infinite;
 }
+
+/* KaTeX 块级公式：宽公式可横向滚动，并隐藏滚动条（替代主题 math 模块自带的样式） */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 5px;
+  scrollbar-width: none;
+}
+
+.katex-display::-webkit-scrollbar {
+  display: none;
+}
