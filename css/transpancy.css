@@ -18,3 +18,17 @@
 	/* 以下代表透明度为0.7 */
 	background: rgba(255,255,255, .5);
 }
+
+/*
+ * 页脚文字可读性适配
+ * 透明底会让主题默认的浅灰字在日间模式下看不清，这里改用正文颜色；
+ * 深色模式单独换成深色透明底，避免浅色文字落在浅色背景上。
+ */
+#footer > *,
+#footer a {
+	color: var(--font-color);
+}
+
+[data-theme='dark'] #footer {
+	background: rgba(18, 18, 18, .6);
+}
