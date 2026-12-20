@@ -1,3 +1,30 @@
+/*
+ * 带封面图的文章页头部信息：主题默认浅灰字在明亮封面图上对比不足，
+ * 为标题与元信息增加深色文字阴影并提高亮度；不匹配无封面时的 #post 内标题，避免白字落到浅色背景。
+ */
+#page-header #post-info .post-title {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .45), 0 0 14px rgba(0, 0, 0, .28);
+}
+
+#page-header #post-info #post-meta,
+#page-header #post-info #post-meta a {
+  color: rgba(255, 255, 255, .96);
+  font-weight: 500;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .65), 0 0 8px rgba(0, 0, 0, .45);
+}
+
+/*
+ * 黑夜模式下给带背景图的页头加暗色遮罩：避免首页 / 文章 / 分类等页面的明亮封面过于刺眼，
+ * 伪元素位于背景图之上、导航与标题之下；无封面头部（.not-top-img）保持原样。
+ */
+[data-theme='dark'] #page-header:not(.not-top-img)::before {
+  position: absolute;
+  inset: 0;
+  background-color: var(--mark-bg, rgba(0, 0, 0, .55));
+  content: '';
+  pointer-events: none;
+}
+
 /* 文章页H1-H6图标样式效果 */
 /* 控制风车转动速度 4s那里可以自己调节快慢 */
 h1::before,
@@ -127,7 +154,8 @@ h6::before {
  * 主题默认固定黑色遮罩 + 白字，这里改为日间浅色半透明底 + 深色文字、夜间深色半透明底 + 浅色文字。
  * 不直接用 --card-bg，因为 transcpancy.css 在 :root 上把卡片背景固定成了白色半透明。
  */
-#pagination .pagination-related {
+#pagination .pagination-related,
+.relatedPosts .pagination-related {
   --pagination-card-bg: rgba(246, 251, 255, .92);
   --pagination-card-border: rgba(73, 177, 245, .18);
   --pagination-cover-opacity: .2;
@@ -140,41 +168,51 @@ h6::before {
   transition: background-color .3s ease, box-shadow .3s ease;
 }
 
-#pagination .pagination-related:hover {
+#pagination .pagination-related:hover,
+.relatedPosts .pagination-related:hover {
   --pagination-card-bg: rgba(249, 253, 255, .96);
   box-shadow: inset 0 0 0 1px rgba(73, 177, 245, .28);
 }
 
-#pagination .pagination-related .cover {
+#pagination .pagination-related .cover,
+.relatedPosts .pagination-related .cover {
   opacity: var(--pagination-cover-opacity);
 }
 
-#pagination .pagination-related:hover .cover {
+#pagination .pagination-related:hover .cover,
+.relatedPosts .pagination-related:hover .cover {
   opacity: var(--pagination-cover-hover-opacity);
 }
 
 #pagination .pagination-related .info .info-1,
-#pagination .pagination-related .info .info-2 {
+#pagination .pagination-related .info .info-2,
+.relatedPosts .pagination-related .info .info-1,
+.relatedPosts .pagination-related .info .info-2 {
   color: var(--pagination-desc-color);
 }
 
-#pagination .pagination-related .info .info-1 .info-item-1 {
+#pagination .pagination-related .info .info-1 .info-item-1,
+.relatedPosts .pagination-related .info .info-1 .info-item-1 {
   color: var(--pagination-label-color);
 }
 
-#pagination .pagination-related .info .info-1 .info-item-2 {
+#pagination .pagination-related .info .info-1 .info-item-2,
+.relatedPosts .pagination-related .info .info-1 .info-item-2 {
   color: var(--pagination-title-color);
 }
 
-#pagination .pagination-related .info .info-2 .info-item-1 {
+#pagination .pagination-related .info .info-2 .info-item-1,
+.relatedPosts .pagination-related .info .info-2 .info-item-1 {
   color: var(--pagination-desc-color);
 }
 
-#pagination .pagination-related .info .info-2 .info-item-2 {
+#pagination .pagination-related .info .info-2 .info-item-2,
+.relatedPosts .pagination-related .info .info-2 .info-item-2 {
   color: var(--pagination-title-color);
 }
 
-[data-theme='dark'] #pagination .pagination-related {
+[data-theme='dark'] #pagination .pagination-related,
+[data-theme='dark'] .relatedPosts .pagination-related {
   --pagination-card-bg: rgba(20, 25, 32, .84);
   --pagination-card-border: rgba(255, 255, 255, .1);
   --pagination-cover-opacity: .22;
@@ -184,7 +222,8 @@ h6::before {
   --pagination-desc-color: rgba(237, 246, 255, .78);
 }
 
-[data-theme='dark'] #pagination .pagination-related:hover {
+[data-theme='dark'] #pagination .pagination-related:hover,
+[data-theme='dark'] .relatedPosts .pagination-related:hover {
   --pagination-card-bg: rgba(20, 25, 32, .9);
   box-shadow: inset 0 0 0 1px rgba(140, 205, 245, .24);
 }
