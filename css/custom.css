@@ -98,3 +98,26 @@ h6::before {
 .katex-display::-webkit-scrollbar {
   display: none;
 }
+
+/* 任务列表（markdown-it-task-lists）：去掉主题给 ul > li 的圆点，复选框与文字对齐 */
+#article-container ul.contains-task-list {
+  padding-left: 0.3rem;
+  list-style: none;
+}
+
+#article-container ul.contains-task-list > li.task-list-item {
+  list-style-type: none;
+}
+
+#article-container ul.contains-task-list > li.task-list-item::marker {
+  content: "";
+}
+
+#article-container .task-list-item-checkbox {
+  width: 0.95em;
+  height: 0.95em;
+  margin: 0 0.5em 0 0;
+  vertical-align: -0.12em;
+  accent-color: var(--theme-color, #49b1f5);
+  cursor: default;
+}
