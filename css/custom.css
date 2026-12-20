@@ -121,3 +121,147 @@ h6::before {
   accent-color: var(--theme-color, #49b1f5);
   cursor: default;
 }
+
+/*
+ * 文章底部「上一篇 / 下一篇」封面卡片（只作用于 #pagination 内的 .pagination-related）：
+ * 主题默认固定黑色遮罩 + 白字，这里改为日间浅色半透明底 + 深色文字、夜间深色半透明底 + 浅色文字。
+ * 不直接用 --card-bg，因为 transcpancy.css 在 :root 上把卡片背景固定成了白色半透明。
+ */
+#pagination .pagination-related {
+  --pagination-card-bg: rgba(246, 251, 255, .92);
+  --pagination-card-border: rgba(73, 177, 245, .18);
+  --pagination-cover-opacity: .2;
+  --pagination-cover-hover-opacity: .32;
+  --pagination-title-color: #1f2d3d;
+  --pagination-label-color: #2b73a3;
+  --pagination-desc-color: #32536b;
+  background: var(--pagination-card-bg);
+  box-shadow: inset 0 0 0 1px var(--pagination-card-border);
+  transition: background-color .3s ease, box-shadow .3s ease;
+}
+
+#pagination .pagination-related:hover {
+  --pagination-card-bg: rgba(249, 253, 255, .96);
+  box-shadow: inset 0 0 0 1px rgba(73, 177, 245, .28);
+}
+
+#pagination .pagination-related .cover {
+  opacity: var(--pagination-cover-opacity);
+}
+
+#pagination .pagination-related:hover .cover {
+  opacity: var(--pagination-cover-hover-opacity);
+}
+
+#pagination .pagination-related .info .info-1,
+#pagination .pagination-related .info .info-2 {
+  color: var(--pagination-desc-color);
+}
+
+#pagination .pagination-related .info .info-1 .info-item-1 {
+  color: var(--pagination-label-color);
+}
+
+#pagination .pagination-related .info .info-1 .info-item-2 {
+  color: var(--pagination-title-color);
+}
+
+#pagination .pagination-related .info .info-2 .info-item-1 {
+  color: var(--pagination-desc-color);
+}
+
+#pagination .pagination-related .info .info-2 .info-item-2 {
+  color: var(--pagination-title-color);
+}
+
+[data-theme='dark'] #pagination .pagination-related {
+  --pagination-card-bg: rgba(20, 25, 32, .84);
+  --pagination-card-border: rgba(255, 255, 255, .1);
+  --pagination-cover-opacity: .22;
+  --pagination-cover-hover-opacity: .34;
+  --pagination-title-color: #edf6ff;
+  --pagination-label-color: #8ccdf5;
+  --pagination-desc-color: rgba(237, 246, 255, .78);
+}
+
+[data-theme='dark'] #pagination .pagination-related:hover {
+  --pagination-card-bg: rgba(20, 25, 32, .9);
+  box-shadow: inset 0 0 0 1px rgba(140, 205, 245, .24);
+}
+
+/*
+ * 文章底部「版权声明」卡片与标签 / 分享行：使用与上一篇 / 下一篇卡片一致的日夜配色，
+ * 日间浅色半透明卡片 + 深色文字，夜间深色半透明卡片 + 浅色文字。
+ */
+#post .post-copyright {
+  --copyright-card-bg: rgba(246, 251, 255, .92);
+  --copyright-card-border: rgba(73, 177, 245, .18);
+  --copyright-label-color: #2b73a3;
+  --copyright-text-color: #32536b;
+  --copyright-link-color: #1f6fa3;
+  --copyright-icon-color: #2b8fd0;
+  background: var(--copyright-card-bg);
+  border-color: var(--copyright-card-border);
+  color: var(--copyright-text-color);
+  box-shadow: 0 2px 10px rgba(31, 45, 61, .04);
+  transition: background-color .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+
+#post .post-copyright:hover {
+  --copyright-card-bg: rgba(249, 253, 255, .96);
+  box-shadow: 0 4px 16px rgba(73, 177, 245, .14);
+}
+
+#post .post-copyright:before {
+  color: var(--copyright-icon-color);
+}
+
+#post .post-copyright .post-copyright-meta {
+  color: var(--copyright-label-color);
+}
+
+#post .post-copyright .post-copyright-info {
+  color: var(--copyright-text-color);
+}
+
+#post .post-copyright .post-copyright-info a {
+  color: var(--copyright-link-color);
+  text-decoration-color: rgba(31, 111, 163, .45);
+}
+
+#post .post-copyright .post-copyright-info a:hover {
+  color: #17557f;
+}
+
+[data-theme='dark'] #post .post-copyright {
+  --copyright-card-bg: rgba(20, 25, 32, .84);
+  --copyright-card-border: rgba(255, 255, 255, .1);
+  --copyright-label-color: #8ccdf5;
+  --copyright-text-color: rgba(237, 246, 255, .82);
+  --copyright-link-color: #9dd4fa;
+  --copyright-icon-color: #8ccdf5;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .22);
+}
+
+[data-theme='dark'] #post .post-copyright:hover {
+  --copyright-card-bg: rgba(20, 25, 32, .9);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .34);
+}
+
+[data-theme='dark'] #post .post-copyright .post-copyright-info a {
+  text-decoration-color: rgba(157, 212, 250, .45);
+}
+
+[data-theme='dark'] #post .post-copyright .post-copyright-info a:hover {
+  color: #c5e8ff;
+}
+
+[data-theme='dark'] #post .tag_share .post-meta__tags {
+  border-color: #8ccdf5;
+  color: #8ccdf5;
+}
+
+[data-theme='dark'] #post .tag_share .post-meta__tags:hover {
+  background: #2b73a3;
+  color: #fff;
+}
