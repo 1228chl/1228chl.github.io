@@ -1,3 +1,7 @@
+:root {
+  --theme-color: #49b1f5;
+}
+
 /*
  * 带封面图的文章页头部信息：主题默认浅灰字在明亮封面图上对比不足，
  * 为标题与元信息增加深色文字阴影并提高亮度；不匹配无封面时的 #post 内标题，避免白字落到浅色背景。
@@ -303,4 +307,359 @@ h6::before {
 [data-theme='dark'] #post .tag_share .post-meta__tags:hover {
   background: #2b73a3;
   color: #fff;
+}
+
+/*
+ * 首页 / 内页头部不再显示纸飞机横幅，直接透出全站星空背景；
+ * 仅保留站名、导航与滚动提示的配色（亮色深字、暗色浅字），文章页（.post-bg）继续使用随机封面。
+ */
+#page-header.full_page,
+#page-header.not-home-page {
+  background-image: none !important;
+  background-color: transparent !important;
+  isolation: auto;
+}
+
+#page-header.full_page::before,
+#page-header.not-home-page::before,
+#page-header.full_page::after,
+#page-header.not-home-page::after,
+[data-theme='dark'] #page-header.full_page::before,
+[data-theme='dark'] #page-header.not-home-page::before,
+[data-theme='dark'] #page-header.full_page::after,
+[data-theme='dark'] #page-header.not-home-page::after {
+  content: none !important;
+  display: none !important;
+  animation: none !important;
+}
+
+#page-header.full_page #nav #blog-info,
+#page-header.full_page #nav a,
+#page-header.full_page #nav span.site-page,
+#page-header.full_page #nav #toggle-menu,
+#page-header.not-home-page #nav #blog-info,
+#page-header.not-home-page #nav a,
+#page-header.not-home-page #nav span.site-page,
+#page-header.not-home-page #nav #toggle-menu {
+  color: #3b4460;
+  text-shadow: none;
+}
+
+#page-header.full_page #nav a:hover,
+#page-header.full_page #nav span.site-page:hover,
+#page-header.full_page #nav #toggle-menu:hover,
+#page-header.not-home-page #nav a:hover,
+#page-header.not-home-page #nav span.site-page:hover,
+#page-header.not-home-page #nav #toggle-menu:hover {
+  color: var(--theme-color);
+}
+
+#page-header.full_page #site-title,
+#page-header.not-home-page #site-title {
+  color: #20263a;
+  text-shadow: none;
+}
+
+#page-header.full_page #site-subtitle {
+  color: #5a6480;
+}
+
+#page-header.full_page #scroll-down .scroll-down-effects,
+#page-header.full_page #site_social_icons .social-icon,
+#page-header.not-home-page #site_social_icons .social-icon {
+  color: #7b849e;
+}
+
+[data-theme='dark'] #page-header.full_page #nav #blog-info,
+[data-theme='dark'] #page-header.full_page #nav a,
+[data-theme='dark'] #page-header.full_page #nav span.site-page,
+[data-theme='dark'] #page-header.full_page #nav #toggle-menu,
+[data-theme='dark'] #page-header.not-home-page #nav #blog-info,
+[data-theme='dark'] #page-header.not-home-page #nav a,
+[data-theme='dark'] #page-header.not-home-page #nav span.site-page,
+[data-theme='dark'] #page-header.not-home-page #nav #toggle-menu {
+  color: rgba(255, 255, 255, .82);
+  text-shadow: none;
+}
+
+[data-theme='dark'] #page-header.full_page #nav a:hover,
+[data-theme='dark'] #page-header.full_page #nav span.site-page:hover,
+[data-theme='dark'] #page-header.full_page #nav #toggle-menu:hover,
+[data-theme='dark'] #page-header.not-home-page #nav a:hover,
+[data-theme='dark'] #page-header.not-home-page #nav span.site-page:hover,
+[data-theme='dark'] #page-header.not-home-page #nav #toggle-menu:hover {
+  color: #fff;
+}
+
+[data-theme='dark'] #page-header.full_page #site-title,
+[data-theme='dark'] #page-header.not-home-page #site-title {
+  color: #fff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, .25);
+}
+
+[data-theme='dark'] #page-header.full_page #site-subtitle {
+  color: rgba(255, 255, 255, .72);
+}
+
+[data-theme='dark'] #page-header.full_page #scroll-down .scroll-down-effects,
+[data-theme='dark'] #page-header.full_page #site_social_icons .social-icon,
+[data-theme='dark'] #page-header.not-home-page #site_social_icons .social-icon {
+  color: rgba(255, 255, 255, .6);
+}
+
+/* ============================================================
+ * 全站背景
+ * 亮色：蓝天、白云与太阳；暗色：深夜星空与带环行星。
+ * 云层、太阳、星点与行星的漂浮由 sky-day.svg / starry-night.svg 内的 SMIL 动画驱动；
+ * 夜间再叠加一层缓慢漂移的极光星云（CSS transform，GPU 合成）。
+ * 生成脚本：tools/generate-starfield.js
+ * ============================================================ */
+#web_bg {
+  background-image: url('/img/background/sky-day.svg') !important;
+  background-color: #8fc3f6;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+[data-theme='dark'] #web_bg {
+  background-image: url('/img/background/starry-night.svg') !important;
+  background-color: #070b18;
+}
+
+/* 去掉主题在暗色模式给背景盖的 70% 黑色遮罩，否则夜空被压黑 */
+[data-theme='dark'] #web_bg::before {
+  display: none !important;
+}
+
+[data-theme='dark'] #web_bg::after {
+  content: '';
+  position: absolute;
+  inset: -25% -15%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(32% 44% at 16% 22%, rgba(146, 124, 222, .34) 0%, rgba(146, 124, 222, 0) 70%),
+    radial-gradient(28% 42% at 84% 26%, rgba(96, 140, 232, .30) 0%, rgba(96, 140, 232, 0) 72%),
+    radial-gradient(34% 40% at 50% 88%, rgba(96, 196, 164, .18) 0%, rgba(96, 196, 164, 0) 70%);
+  mix-blend-mode: screen;
+  opacity: .7;
+  transform: translate3d(-1.2%, -1%, 0) scale(1.03);
+  animation: starfield-nebula-drift 76s ease-in-out infinite alternate, starfield-nebula-breath 18s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+@keyframes starfield-nebula-drift {
+  0% {
+    transform: translate3d(-1.2%, -1%, 0) scale(1.03);
+  }
+  50% {
+    transform: translate3d(1%, .8%, 0) scale(1.07);
+  }
+  100% {
+    transform: translate3d(1.5%, -.5%, 0) scale(1.04);
+  }
+}
+
+@keyframes starfield-nebula-breath {
+  0% {
+    opacity: .56;
+  }
+  100% {
+    opacity: .82;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme='dark'] #web_bg::after {
+    animation: none !important;
+    transform: translate3d(0, 0, 0) scale(1.03);
+  }
+}
+
+/* ============================================================
+ * 顶部导航栏：固定在视口顶部，全程透明（滚动后也不出现底色 / 毛玻璃）
+ * 文字颜色按亮暗模式统一，避免透明后落到卡片上看不清。
+ * ============================================================ */
+#page-header #nav,
+#page-header.nav-fixed #nav,
+#page-header.not-top-img #nav,
+#page-header.fixed #nav {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0;
+  right: 0;
+  width: 100%;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transform: none !important;
+  transition: opacity .4s ease;
+}
+
+#page-header #nav #blog-info,
+#page-header #nav a,
+#page-header #nav span.site-page,
+#page-header #nav #toggle-menu {
+  color: #3b4460 !important;
+  text-shadow: none;
+}
+
+#page-header #nav a:hover,
+#page-header #nav span.site-page:hover,
+#page-header #nav #toggle-menu:hover,
+#page-header #nav #blog-info:hover {
+  color: var(--theme-color) !important;
+}
+
+[data-theme='dark'] #page-header #nav #blog-info,
+[data-theme='dark'] #page-header #nav a,
+[data-theme='dark'] #page-header #nav span.site-page,
+[data-theme='dark'] #page-header #nav #toggle-menu {
+  color: rgba(255, 255, 255, .84) !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, .4);
+}
+
+[data-theme='dark'] #page-header #nav a:hover,
+[data-theme='dark'] #page-header #nav span.site-page:hover,
+[data-theme='dark'] #page-header #nav #toggle-menu:hover,
+[data-theme='dark'] #page-header #nav #blog-info:hover {
+  color: #fff !important;
+}
+
+/* ============================================================
+ * 文章页：只调整标题与封面图的摆放
+ * 标题与元信息移到正文上方，封面图改为正文开头的引导图；其他样式保持现有主题风格。
+ * ============================================================ */
+#page-header.post-bg.post-header-collapsed {
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background-image: none !important;
+  background-color: transparent !important;
+  overflow: visible !important;
+  animation: none !important;
+}
+
+#page-header.post-bg.post-header-collapsed::before {
+  display: none !important;
+}
+
+#post-info.post-heading {
+  position: static !important;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 92px 15px 0;
+  box-sizing: border-box;
+  color: var(--font-color);
+}
+
+@media screen and (max-width: 768px) {
+  #post-info.post-heading {
+    padding: 80px 5px 0;
+  }
+}
+
+@media screen and (min-width: 2000px) {
+  #post-info.post-heading {
+    max-width: 60%;
+  }
+}
+
+#post-info.post-heading > * {
+  margin: 0 !important;
+  padding: 0 !important;
+  max-width: none !important;
+}
+
+#post-info.post-heading .post-title {
+  margin-bottom: 10px !important;
+  color: var(--text-highlight-color) !important;
+  text-shadow: none;
+}
+
+[data-theme='dark'] #post-info.post-heading .post-title {
+  color: #fff !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, .3);
+}
+
+#post-info.post-heading #post-meta,
+#post-info.post-heading #post-meta a {
+  color: var(--font-color) !important;
+  opacity: .85;
+  text-shadow: none !important;
+}
+
+#post-info.post-heading #post-meta a:hover {
+  color: var(--theme-color) !important;
+  opacity: 1;
+}
+
+[data-theme='dark'] #post-info.post-heading #post-meta,
+[data-theme='dark'] #post-info.post-heading #post-meta a {
+  color: rgba(255, 255, 255, .76) !important;
+}
+
+[data-theme='dark'] #post-info.post-heading #post-meta a:hover {
+  color: #fff !important;
+}
+
+.post-layout #content-inner.layout {
+  padding-top: 24px;
+}
+
+@media screen and (max-width: 768px) {
+  .post-layout #content-inner.layout {
+    padding-top: 14px;
+  }
+}
+
+#article-container .post-lead-figure {
+  margin: 0 0 1.6em;
+}
+
+#article-container .post-lead-media {
+  position: relative;
+}
+
+#article-container .post-lead-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: 8px;
+  background: transparent;
+  pointer-events: none;
+  transition: background .3s;
+}
+
+[data-theme='dark'] #article-container .post-lead-media::after {
+  background: rgba(0, 0, 0, .38);
+}
+
+#article-container .post-lead-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border-radius: 8px;
+}
+
+#article-container .post-lead-figure .img-alt {
+  display: none !important;
+}
+
+/* 亮色模式代码块：用半透明淡蓝灰底色替代接近纯白的 #f6f8fa，和半透明卡片保持一致；暗色保持主题默认 */
+:root[data-theme='light'] {
+  --hl-bg: rgba(223, 236, 251, .55);
+  --hlnumber-bg: rgba(211, 227, 246, .45);
+  --hltools-bg: rgba(204, 222, 243, .55);
+  --hlscrollbar-bg: rgba(165, 193, 221, .7);
+}
+
+:root[data-theme='light'] .container figure.highlight pre {
+  background: transparent;
 }

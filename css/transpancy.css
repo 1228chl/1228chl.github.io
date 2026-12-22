@@ -1,22 +1,25 @@
-/* 文章页背景 */
-.layout_post>#post {
-    /* 以下代表透明度为0.7 可以自行修改*/
-    background: rgba(255,255,255,.5);
-}
- 
-/* 所有页面背景 */
-#aside_content .card-widget, #recent-posts>.recent-post-item, .layout_page>div:first-child:not(.recent-posts), .layout_post>#page, .layout_post>#post, .read-mode .layout_post>#post{
-    /* 以下代表透明度为0.7 */
-    background: rgba(255,255,255,.5);
-}
-/*侧边卡片的透明度 */
+/*
+ * 卡片与页脚的半透明底色：
+ * 日间用白色半透明；黑夜模式必须单独覆盖为深色半透明，
+ * 否则后加载的 :root 与硬编码白色会盖掉主题深色模式的 --card-bg，卡片在黑夜模式下发白。
+ */
 :root {
   --card-bg: rgba(255, 255, 255, .5);
+  --transpancy-surface-bg: rgba(255, 255, 255, .5);
+}
+
+[data-theme='dark'] {
+  --card-bg: rgba(18, 18, 18, .6);
+  --transpancy-surface-bg: rgba(18, 18, 18, .6);
+}
+
+/* 所有页面背景 */
+#aside-content .card-widget, #recent-posts>.recent-post-item, .layout_page>div:first-child:not(.recent-posts), .layout_post>#page, .layout_post>#post, .read-mode .layout_post>#post{
+    background: var(--transpancy-surface-bg);
 }
 /* 页脚透明 */
 #footer {
-	/* 以下代表透明度为0.7 */
-	background: rgba(255,255,255, .5);
+    background: var(--transpancy-surface-bg);
 }
 
 /*
@@ -27,8 +30,4 @@
 #footer > *,
 #footer a {
 	color: var(--font-color);
-}
-
-[data-theme='dark'] #footer {
-	background: rgba(18, 18, 18, .6);
 }
