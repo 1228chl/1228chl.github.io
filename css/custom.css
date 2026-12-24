@@ -663,3 +663,402 @@ h6::before {
 :root[data-theme='light'] .container figure.highlight pre {
   background: transparent;
 }
+
+/* ============================================================
+ * 时间轴页（/archives/）：日期可读性、年份节点配色与间距
+ * 日期颜色在亮色半透明卡片上对比度需 ≥ 4.5:1；年份节点改用主题蓝实心圆点，
+ * 与条目节点的描边圆点靠填充和字号区分层级。
+ * ============================================================ */
+#archive .article-sort-item-time {
+  color: #4f5a66;
+  font-size: .9em;
+}
+
+[data-theme='dark'] #archive .article-sort-item-time {
+  color: rgba(255, 255, 255, .64);
+}
+
+#archive .article-sort-item.year::before,
+#archive .article-sort-item.year:hover::before {
+  border-color: var(--theme-color);
+  background: var(--theme-color);
+}
+
+#archive .article-sort-item.year:not(:first-child) {
+  margin-top: 18px;
+}
+
+/* ============================================================
+ * 标签页（/tags/）与分类页（/categories/）：按文章数排序的卡片目录
+ * 每项一张卡（胶囊 + 篇数 + 文章列表）；胶囊配色固定为 6 组，
+ * 亮色浅底深字、暗色深底浅字，两套对比度均 ≥ 4.5:1。
+ * ============================================================ */
+#page .taxonomy-index-summary {
+  margin: 0 0 18px;
+  color: var(--font-color);
+  font-size: 1.24em;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+
+#page .taxonomy-index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+#page .taxonomy-index-card {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 18px 14px;
+  border: 1px solid rgba(73, 177, 245, .18);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .35);
+}
+
+[data-theme='dark'] #page .taxonomy-index-card {
+  border-color: rgba(255, 255, 255, .1);
+  background: rgba(255, 255, 255, .04);
+}
+
+#page .taxonomy-index-card:hover {
+  border-color: rgba(73, 177, 245, .45);
+}
+
+#page .taxonomy-index-card--0 { --tag-pill-bg: #d6e9f8; --tag-pill-fg: #1b5a86; }
+#page .taxonomy-index-card--1 { --tag-pill-bg: #d7efdf; --tag-pill-fg: #1c6440; }
+#page .taxonomy-index-card--2 { --tag-pill-bg: #f7e6cf; --tag-pill-fg: #8a4b1f; }
+#page .taxonomy-index-card--3 { --tag-pill-bg: #e9ddf8; --tag-pill-fg: #5a2f8d; }
+#page .taxonomy-index-card--4 { --tag-pill-bg: #f8dce6; --tag-pill-fg: #912449; }
+#page .taxonomy-index-card--5 { --tag-pill-bg: #dce8f4; --tag-pill-fg: #2c5478; }
+
+[data-theme='dark'] #page .taxonomy-index-card--0 { --tag-pill-bg: #1b4f75; --tag-pill-fg: #e3f1fc; }
+[data-theme='dark'] #page .taxonomy-index-card--1 { --tag-pill-bg: #1d5436; --tag-pill-fg: #e2f5e8; }
+[data-theme='dark'] #page .taxonomy-index-card--2 { --tag-pill-bg: #6d3a16; --tag-pill-fg: #fbeadb; }
+[data-theme='dark'] #page .taxonomy-index-card--3 { --tag-pill-bg: #46236f; --tag-pill-fg: #efe3fc; }
+[data-theme='dark'] #page .taxonomy-index-card--4 { --tag-pill-bg: #6f1c3c; --tag-pill-fg: #fce3ec; }
+[data-theme='dark'] #page .taxonomy-index-card--5 { --tag-pill-bg: #27445f; --tag-pill-fg: #e3edf7; }
+
+#page .taxonomy-index-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--tag-pill-bg);
+  color: var(--tag-pill-fg);
+  font-size: 1em;
+  font-weight: 600;
+  line-height: 1.7;
+  transition: transform .2s, box-shadow .2s;
+}
+
+#page .taxonomy-index-pill:hover {
+  color: var(--tag-pill-fg);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .12);
+  transform: translateY(-2px);
+}
+
+#page .taxonomy-index-count {
+  padding: 0 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .6);
+  font-size: .82em;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+[data-theme='dark'] #page .taxonomy-index-count {
+  background: rgba(255, 255, 255, .16);
+}
+
+#page .taxonomy-index-posts {
+  margin: 12px 0 0;
+  padding: 10px 0 0;
+  border-top: 1px dashed rgba(73, 177, 245, .22);
+  list-style: none;
+}
+
+[data-theme='dark'] #page .taxonomy-index-posts {
+  border-top-color: rgba(255, 255, 255, .12);
+}
+
+#page .taxonomy-index-post {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 5px 6px;
+  border-radius: 6px;
+  color: var(--font-color);
+  transition: background .2s, color .2s;
+}
+
+#page .taxonomy-index-post:hover {
+  background: rgba(73, 177, 245, .1);
+  color: var(--theme-color);
+}
+
+[data-theme='dark'] #page .taxonomy-index-post:hover {
+  color: #8ccdf5;
+}
+
+#page .taxonomy-index-date {
+  flex: none;
+  color: #4f5a66;
+  font-size: .86em;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-theme='dark'] #page .taxonomy-index-date {
+  color: rgba(255, 255, 255, .64);
+}
+
+#page .taxonomy-index-post-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#page .taxonomy-index-all {
+  align-self: flex-start;
+  margin-top: 10px;
+  color: #1b5a86;
+  font-size: .88em;
+}
+
+#page .taxonomy-index-all:hover {
+  color: var(--theme-color);
+}
+
+[data-theme='dark'] #page .taxonomy-index-all {
+  color: #8ccdf5;
+}
+
+@media screen and (max-width: 768px) {
+  #page .taxonomy-index-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+ * 过场动画：毛玻璃淡出（替换主题 fullpage-loading 的双开门幕布）
+ * 隐藏左右滑开的色块和橙/青旋转方框，改用全屏 backdrop-filter 模糊当前背景，
+ * 加载完成时淡出而不是滑开；模糊的是真实背景，亮色 / 暗色模式自动适配。
+ * ============================================================ */
+#loading-box .loading-left-bg,
+#loading-box .loading-right-bg {
+  display: none;
+}
+
+#loading-box::before {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(240, 248, 255, .32);
+  -webkit-backdrop-filter: blur(10px) saturate(1.1);
+  backdrop-filter: blur(10px) saturate(1.1);
+  content: '';
+  opacity: 1;
+  visibility: visible;
+  pointer-events: none;
+  transition: opacity .2s ease, visibility 0s;
+}
+
+[data-theme='dark'] #loading-box::before {
+  background: rgba(8, 12, 24, .42);
+}
+
+#loading-box.loaded::before {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .45s ease, visibility 0s linear .45s;
+}
+
+@supports not ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))) {
+  #loading-box::before {
+    background: rgba(240, 248, 255, .92);
+  }
+
+  [data-theme='dark'] #loading-box::before {
+    background: rgba(10, 16, 30, .94);
+  }
+}
+
+#loading-box .spinner-box {
+  flex-direction: column;
+  gap: 14px;
+  pointer-events: none;
+}
+
+#loading-box .spinner-box .configure-border-1,
+#loading-box .spinner-box .configure-border-2 {
+  display: none;
+}
+
+#loading-box .spinner-box::before {
+  width: 42px;
+  height: 42px;
+  border: 3px solid rgba(27, 90, 134, .22);
+  border-top-color: #1b5a86;
+  border-radius: 50%;
+  content: '';
+  animation: loading-ring-spin 1s linear infinite;
+}
+
+[data-theme='dark'] #loading-box .spinner-box::before {
+  border-color: rgba(140, 197, 245, .22);
+  border-top-color: #8ccdf5;
+}
+
+#loading-box .spinner-box .loading-word {
+  position: static;
+  color: #1b5a86;
+  font-size: 14px;
+  letter-spacing: .08em;
+}
+
+[data-theme='dark'] #loading-box .spinner-box .loading-word {
+  color: #dceaf8;
+}
+
+@keyframes loading-ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #loading-box .spinner-box::before {
+    animation-duration: 2.4s;
+  }
+}
+
+/* ============================================================
+ * 过场动画：点击处圆形展开 / 返回时圆形缩回（View Transitions API）
+ * 由 source/js/page-transition.js 驱动；快照由浏览器生成，亮色 / 暗色自动适配。
+ * 不支持 View Transitions 的浏览器或减少动态效果时不启用，保留上面的毛玻璃淡出。
+ * ============================================================ */
+/* 圆形边缘羽化：注册一个可插值的长度变量，配合 radial-gradient 蒙版让圆形边缘淡化 */
+@property --vt-mask-r {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+html.vt-active #loading-box {
+  display: none;
+}
+
+html.vt-forward::view-transition-new(root),
+html.vt-back::view-transition-old(root),
+html.theme-vt::view-transition-new(root) {
+  -webkit-mask-image: radial-gradient(
+    circle var(--vt-mask-r, 0px) at var(--vt-x, 50%) var(--vt-y, 50%),
+    #000 calc(var(--vt-mask-r, 0px) * 0.78),
+    transparent var(--vt-mask-r, 0px)
+  );
+  mask-image: radial-gradient(
+    circle var(--vt-mask-r, 0px) at var(--vt-x, 50%) var(--vt-y, 50%),
+    #000 calc(var(--vt-mask-r, 0px) * 0.78),
+    transparent var(--vt-mask-r, 0px)
+  );
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* 旧页面快照作为「遮罩」层：毛玻璃模糊，圆形展开 / 缩回时透出清晰的新页面 */
+html.vt-forward::view-transition-old(root),
+html.vt-back::view-transition-old(root) {
+  filter: blur(10px) saturate(1.05);
+  transform: scale(1.04);
+  transform-origin: var(--vt-x, 50%) var(--vt-y, 50%);
+}
+
+html.vt-forward::view-transition-old(root) {
+  z-index: 1;
+}
+
+html.vt-forward::view-transition-new(root) {
+  z-index: 2;
+  animation: vt-circle-expand 2.2s cubic-bezier(.32, .72, .36, 1) both;
+}
+
+html.vt-back::view-transition-new(root) {
+  z-index: 1;
+}
+
+html.vt-back::view-transition-old(root) {
+  z-index: 2;
+  animation: vt-circle-shrink 2s cubic-bezier(.32, .72, .36, 1) both;
+}
+
+/* 黑白模式切换：点击处圆形展开新主题，旧主题作为毛玻璃遮罩（与切页过场同一套效果） */
+html.theme-vt::view-transition-old(root) {
+  z-index: 1;
+  filter: blur(10px) saturate(1.05);
+  transform: scale(1.04);
+  transform-origin: var(--vt-x, 50%) var(--vt-y, 50%);
+}
+
+html.theme-vt::view-transition-new(root) {
+  z-index: 2;
+  animation: vt-circle-expand 2.2s cubic-bezier(.32, .72, .36, 1) both;
+}
+
+@keyframes vt-circle-expand {
+  from {
+    clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 50%));
+    --vt-mask-r: 0px;
+  }
+
+  /* 终点取 1.3× 覆盖半径：羽化带完全移出视口（实心区 0.78×1.3≈1.01 倍），整屏都由新画面铺满 */
+  to {
+    clip-path: circle(calc(var(--vt-r, 150vmax) * 1.3) at var(--vt-x, 50%) var(--vt-y, 50%));
+    --vt-mask-r: calc(var(--vt-r, 150vmax) * 1.3);
+  }
+}
+
+@keyframes vt-circle-shrink {
+  from {
+    clip-path: circle(calc(var(--vt-r, 150vmax) * 1.3) at var(--vt-x, 50%) var(--vt-y, 50%));
+    --vt-mask-r: calc(var(--vt-r, 150vmax) * 1.3);
+  }
+
+  to {
+    clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 50%));
+    --vt-mask-r: 0px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.vt-forward::view-transition-new(root),
+  html.vt-back::view-transition-old(root),
+  html.theme-vt::view-transition-new(root) {
+    animation: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+/* ============================================================
+ * 文章页返回按钮（#post-back）：插入右下角悬浮按钮列（#rightside-config-show 首位）
+ * 复用主题 #rightside > div > button 的 35px 方形按钮样式与滚动淡入，与「设置 / 回到顶部」同列同款；
+ * 仅补充键盘聚焦描边与减少动态效果时的处理。点击等同浏览器后退，无站内上一页时回首页。
+ * ============================================================ */
+#rightside #post-back:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #rightside #post-back,
+  #rightside #post-back i {
+    transition: none;
+    animation: none;
+  }
+}
