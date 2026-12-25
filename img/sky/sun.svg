@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-230 -230 460 460">
+  <defs><radialGradient id="sun-core" cx="38%" cy="34%" r="72%">
+    <stop offset="0" stop-color="#fffef6" stop-opacity="0.98"/>
+    <stop offset="0.55" stop-color="#ffe8a8" stop-opacity="0.95"/>
+    <stop offset="1" stop-color="#f4be55" stop-opacity="0.9"/>
+  </radialGradient>
+  <radialGradient id="sun-glow" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#ffe8a8" stop-opacity="0.5"/>
+    <stop offset="0.3" stop-color="#ffe8a8" stop-opacity="0.28"/>
+    <stop offset="0.6" stop-color="#f4be55" stop-opacity="0.1"/>
+    <stop offset="0.85" stop-color="#f4be55" stop-opacity="0.03"/>
+    <stop offset="1" stop-color="#f4be55" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+  <g>
+    <circle r="230" fill="url(#sun-glow)"/>
+    <g>
+      <line x1="0" y1="-62" x2="0" y2="-98" stroke="#ffe2a3" stroke-width="3.2" stroke-linecap="round" opacity="0.78" transform="rotate(0)"/>
+      <line x1="0" y1="-58" x2="0" y2="-82" stroke="#ffe2a3" stroke-width="2" stroke-linecap="round" opacity="0.5" transform="rotate(25.71)"/>
+      <line x1="0" y1="-62" x2="0" y2="-98" stroke="#ffe2a3" stroke-width="3.2" stroke-linecap="round" opacity="0.78" transform="rotate(51.43)"/>
+      <line x1="0" y1="-58" x2="0" y2="-82" stroke="#ffe2a3" stroke-width="2" stroke-linecap="round" opacity="0.5" transform="rotate(77.14)"/>
+      <line x1="0" y1="-62" x2="0" y2="-98" stroke="#ffe2a3" stroke-width="3.2" stroke-linecap="round" opacity="0.78" transform="rotate(102.86)"/>
+      <line x1="0" y1="-58" x2="0" y2="-82" stroke="#ffe2a3" stroke-width="2" stroke-linecap="round" opacity="0.5" transform="rotate(128.57)"/>
+      <line x1="0" y1="-62" x2="0" y2="-98" stroke="#ffe2a3" stroke-width="3.2" stroke-linecap="round" opacity="0.78" transform="rotate(154.29)"/>
+      <line x1="0" y1="-58" x2="0" y2="-82" stroke="#ffe2a3" stroke-width="2" stroke-linecap="round" opacity="0.5" transform="rotate(180)"/>
+      <line x1="0" y1="-62" x2="0" y2="-98" stroke="#ffe2a3" stroke-width="3.2" stroke-linecap="round" opacity="0.78" transform="rotate(205.71)"/>
+      <line x1="0" y1="-58" x2="0" y2="-82" stroke="#ffe2a3" stroke-width="2" stroke-linecap="round" opacity="0.5" transform="rotate(231.43)"/>
+      <line x1="0" y1="-62" x2="0" y2="-98" stroke="#ffe2a3" stroke-width="3.2" stroke-linecap="round" opacity="0.78" transform="rotate(257.14)"/>
+      <line x1="0" y1="-58" x2="0" y2="-82" stroke="#ffe2a3" stroke-width="2" stroke-linecap="round" opacity="0.5" transform="rotate(282.86)"/>
+      <line x1="0" y1="-62" x2="0" y2="-98" stroke="#ffe2a3" stroke-width="3.2" stroke-linecap="round" opacity="0.78" transform="rotate(308.57)"/>
+      <line x1="0" y1="-58" x2="0" y2="-82" stroke="#ffe2a3" stroke-width="2" stroke-linecap="round" opacity="0.5" transform="rotate(334.29)"/>
+    </g>
+    <circle r="50" fill="url(#sun-core)"/>
+    <circle r="50" fill="none" stroke="#f6cd79" stroke-width="1.4" opacity="0.5"/>
+  </g>
+</svg>

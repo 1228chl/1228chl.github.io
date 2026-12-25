@@ -70,6 +70,7 @@
     const info = document.getElementById('post-info');
     const content = document.getElementById('content-inner');
     if (!header || !info || !content) {
+      document.body.classList.remove('post-layout');
       removeBackButton();
       return;
     }
@@ -89,10 +90,50 @@
     }
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', applyPostLayout);
-  } else {
-    applyPostLayout();
+  // 以最先经过导航的标题为准。仅布局变化时测量，滚动时只比较位置。
+  let nav;
+  let heading;
+  let glassStart;
+
+  function updateNav() {
+    if (nav) nav.classList.toggle('nav-glass', window.scrollY > glassStart);
   }
-  document.addEventListener('pjax:complete', applyPostLayout);
+
+  function measureNav() {
+    if (!nav) return;
+    const top = heading ? heading.getBoundingClientRect().top + window.scrollY : 0;
+    glassStart = Math.max(0, top - nav.offsetHeight - 12);
+    updateNav();
+  }
+
+  const observer = window.ResizeObserver && new ResizeObserver(measureNav);
+
+  function applyLayout() {
+    applyPostLayout();
+    // PJAX 会替换整个 #body-wrap，包括固定导航和页头。
+    if (observer) observer.disconnect();
+    nav = document.querySelector('#page-header #nav');
+    if (!nav) return;
+    heading = document.querySelector('#site-info, #page-site-info, #post-info .post-title')
+      || document.getElementById('content-inner');
+    if (observer) {
+      if (heading) observer.observe(heading);
+      observer.observe(nav.parentElement);
+    }
+    measureNav();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', applyLayout);
+  } else {
+    applyLayout();
+  }
+  document.addEventListener('pjax:complete', applyLayout);
+  // 内页页头的入场位移不会触发 ResizeObserver。
+  document.addEventListener('animationend', event => {
+    if (event.target.id === 'page-header') measureNav();
+  });
+  window.addEventListener('pageshow', measureNav);
+  window.addEventListener('resize', measureNav);
+  window.addEventListener('scroll', updateNav, { passive: true });
 })();

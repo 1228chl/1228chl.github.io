@@ -24,18 +24,6 @@
     <stop offset="0" stop-color="#d9b56d" stop-opacity="0.17"/>
     <stop offset="1" stop-color="#d9b56d" stop-opacity="0"/>
   </radialGradient>
-  <radialGradient id="planet" cx="35%" cy="30%" r="75%">
-    <stop offset="0" stop-color="#f6f8ff" stop-opacity="0.95"/>
-    <stop offset="0.65" stop-color="#b9c9f2" stop-opacity="0.9"/>
-    <stop offset="1" stop-color="#6c82b8" stop-opacity="0.8"/>
-  </radialGradient>
-  <radialGradient id="planet-glow" cx="50%" cy="50%" r="50%">
-    <stop offset="0" stop-color="#b9c9f2" stop-opacity="0.32"/>
-    <stop offset="0.25" stop-color="#b9c9f2" stop-opacity="0.16"/>
-    <stop offset="0.5" stop-color="#b9c9f2" stop-opacity="0.06"/>
-    <stop offset="0.75" stop-color="#b9c9f2" stop-opacity="0.02"/>
-    <stop offset="1" stop-color="#b9c9f2" stop-opacity="0"/>
-  </radialGradient>
   <linearGradient id="shoot" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="120" y2="-50">
     <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
     <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
@@ -388,21 +376,6 @@
       <animate attributeName="opacity" values="0.85;0.15;0.85;0.3;0.85" keyTimes="0;0.25;0.5;0.75;1" dur="8.16s" begin="-6.2s" repeatCount="indefinite"/>
     </path>
 </g>
-<g transform="translate(1600 220)">
-    <animateTransform attributeName="transform" type="translate" values="1600 220;1600 206;1600 220;1600 234;1600 220" keyTimes="0;0.25;0.5;0.75;1" dur="26s" begin="-9s" repeatCount="indefinite" calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1"/>
-    <circle r="210" fill="url(#planet-glow)"/>
-    <g transform="rotate(-18)">
-      <path d="M -88 0 A 88 20 0 0 1 88 0" fill="none" stroke="#b6a4e8" stroke-width="2.2" opacity="0.6" stroke-linecap="round"/>
-      <path d="M -72.16 0 A 72.16 16.4 0 0 1 72.16 0" fill="none" stroke="#b6a4e8" stroke-width="1" opacity="0.3" stroke-linecap="round"/>
-    </g>
-    <circle r="46" fill="url(#planet)"/>
-    <circle cx="-14" cy="-10" r="8" fill="#6c82b8" opacity="0.28"/>
-    <circle cx="12" cy="14" r="5" fill="#6c82b8" opacity="0.22"/>
-    <g transform="rotate(-18)">
-      <path d="M -88 0 A 88 20 0 0 0 88 0" fill="none" stroke="#b6a4e8" stroke-width="2.2" opacity="0.6" stroke-linecap="round"/>
-      <path d="M -72.16 0 A 72.16 16.4 0 0 0 72.16 0" fill="none" stroke="#b6a4e8" stroke-width="1" opacity="0.3" stroke-linecap="round"/>
-    </g>
-  </g>
 <g transform="translate(1320 130)">
       <g opacity="0">
         <animate attributeName="opacity" values="0;0;0.9;0;0" keyTimes="0;0.5;0.56;0.66;1" dur="18s" begin="4s" repeatCount="indefinite"/>

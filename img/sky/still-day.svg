@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0.1" y2="1">
+    <stop offset="0" stop-color="#8fc3f6"/><stop offset="0.42" stop-color="#b4dbfb"/><stop offset="0.78" stop-color="#d7efff"/><stop offset="1" stop-color="#f1faff"/>
+  </linearGradient>
+  <radialGradient id="haze" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#ffffff" stop-opacity="0.5"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="cloud" x2="0" y2="1">
+    <stop stop-color="#fffefa"/>
+    <stop offset=".6" stop-color="#f8fdff"/>
+    <stop offset="1" stop-color="#cfe7ff"/>
+  </linearGradient>
+</defs>
+<rect width="1920" height="1080" fill="url(#sky)"/>
+<ellipse cx="960" cy="1020" rx="880" ry="250" fill="url(#haze)"/>
+<g transform="translate(420 250)">
+    <ellipse rx="230" ry="39.6" fill="url(#haze)" opacity="0.64"/>
+  </g>
+<g transform="translate(1450 430)">
+    <ellipse rx="260" ry="46.800000000000004" fill="url(#haze)" opacity="0.56"/>
+  </g>
+<g transform="translate(820 540)">
+    <ellipse rx="220" ry="32.4" fill="url(#haze)" opacity="0.48"/>
+  </g>
+<g transform="translate(780 96)">
+    <g transform="scale(-0.55 0.56)" opacity="0.8">
+      <path fill="url(#cloud)" d="M-99 24 Q-105 1 -75 0 C-72 -22 -55 -30 -35 -24 C-20 -70 32 -58 39 -24 Q65 -28 73 -3 C101 -2 108 31 87 35 Q-20 49 -87 36 Q-97 34 -99 24Z"/>
+      <path fill="#fff" opacity=".52" d="M-64 9 Q-55 -15 -30 -12 Q-5 -47 20 -17 Q-5 -30 -21 1 Q-45 -9 -64 9Z"/>
+    </g>
+  </g>
+<g transform="translate(1250 110)">
+    <g transform="scale(0.45 0.45)" opacity="0.7">
+      <path fill="url(#cloud)" d="M-99 24 Q-105 1 -75 0 C-72 -22 -55 -30 -35 -24 C-20 -70 32 -58 39 -24 Q65 -28 73 -3 C101 -2 108 31 87 35 Q-20 49 -87 36 Q-97 34 -99 24Z"/>
+      <path fill="#fff" opacity=".52" d="M-64 9 Q-55 -15 -30 -12 Q-5 -47 20 -17 Q-5 -30 -21 1 Q-45 -9 -64 9Z"/>
+    </g>
+  </g>
+<g transform="translate(1215 330)">
+    <g transform="scale(-0.42 0.34)" opacity="0.6">
+      <path fill="url(#cloud)" d="M-99 24 Q-105 1 -75 0 C-72 -22 -55 -30 -35 -24 C-20 -70 32 -58 39 -24 Q65 -28 73 -3 C101 -2 108 31 87 35 Q-20 49 -87 36 Q-97 34 -99 24Z"/>
+      <path fill="#fff" opacity=".52" d="M-64 9 Q-55 -15 -30 -12 Q-5 -47 20 -17 Q-5 -30 -21 1 Q-45 -9 -64 9Z"/>
+    </g>
+  </g>
+<g transform="translate(515 415)">
+    <g transform="scale(0.55 0.47)" opacity="0.6">
+      <path fill="url(#cloud)" d="M-99 24 Q-105 1 -75 0 C-72 -22 -55 -30 -35 -24 C-20 -70 32 -58 39 -24 Q65 -28 73 -3 C101 -2 108 31 87 35 Q-20 49 -87 36 Q-97 34 -99 24Z"/>
+      <path fill="#fff" opacity=".52" d="M-64 9 Q-55 -15 -30 -12 Q-5 -47 20 -17 Q-5 -30 -21 1 Q-45 -9 -64 9Z"/>
+    </g>
+  </g>
+<g transform="translate(1030 700)">
+    <g transform="scale(0.55 0.42)" opacity="0.62">
+      <path fill="url(#cloud)" d="M-99 24 Q-105 1 -75 0 C-72 -22 -55 -30 -35 -24 C-20 -70 32 -58 39 -24 Q65 -28 73 -3 C101 -2 108 31 87 35 Q-20 49 -87 36 Q-97 34 -99 24Z"/>
+      <path fill="#fff" opacity=".52" d="M-64 9 Q-55 -15 -30 -12 Q-5 -47 20 -17 Q-5 -30 -21 1 Q-45 -9 -64 9Z"/>
+    </g>
+  </g>
+<g transform="translate(230 165)">
+    <g transform="scale(1 0.96)" opacity="0.92">
+      <path fill="url(#cloud)" d="M-99 24 Q-105 1 -75 0 C-72 -22 -55 -30 -35 -24 C-20 -70 32 -58 39 -24 Q65 -28 73 -3 C101 -2 108 31 87 35 Q-20 49 -87 36 Q-97 34 -99 24Z"/>
+      <path fill="#fff" opacity=".52" d="M-64 9 Q-55 -15 -30 -12 Q-5 -47 20 -17 Q-5 -30 -21 1 Q-45 -9 -64 9Z"/>
+    </g>
+  </g>
+<g transform="translate(1740 560)">
+    <g transform="scale(-0.75 0.57)" opacity="0.82">
+      <path fill="url(#cloud)" d="M-99 24 Q-105 1 -75 0 C-72 -22 -55 -30 -35 -24 C-20 -70 32 -58 39 -24 Q65 -28 73 -3 C101 -2 108 31 87 35 Q-20 49 -87 36 Q-97 34 -99 24Z"/>
+      <path fill="#fff" opacity=".52" d="M-64 9 Q-55 -15 -30 -12 Q-5 -47 20 -17 Q-5 -30 -21 1 Q-45 -9 -64 9Z"/>
+    </g>
+  </g>
+<g transform="translate(210 640)">
+    <g transform="scale(-0.85 0.77)" opacity="0.86">
+      <path fill="url(#cloud)" d="M-99 24 Q-105 1 -75 0 C-72 -22 -55 -30 -35 -24 C-20 -70 32 -58 39 -24 Q65 -28 73 -3 C101 -2 108 31 87 35 Q-20 49 -87 36 Q-97 34 -99 24Z"/>
+      <path fill="#fff" opacity=".52" d="M-64 9 Q-55 -15 -30 -12 Q-5 -47 20 -17 Q-5 -30 -21 1 Q-45 -9 -64 9Z"/>
+    </g>
+  </g>
+</svg>

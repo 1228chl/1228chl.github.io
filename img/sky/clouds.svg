@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0.1" y2="1">
+    <stop offset="0" stop-color="#8fc3f6"/><stop offset="0.42" stop-color="#b4dbfb"/><stop offset="0.78" stop-color="#d7efff"/><stop offset="1" stop-color="#f1faff"/>
+  </linearGradient>
+  <radialGradient id="haze" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#ffffff" stop-opacity="0.5"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="cloud" x2="0" y2="1">
+    <stop stop-color="#fffefa"/>
+    <stop offset=".6" stop-color="#f8fdff"/>
+    <stop offset="1" stop-color="#cfe7ff"/>
+  </linearGradient>
+</defs>
+<g transform="translate(230 165)">
+    <animateTransform attributeName="transform" type="translate" values="230 165;266 157.08;230 165;194 172.92;230 165" keyTimes="0;0.25;0.5;0.75;1" dur="36s" begin="-12s" repeatCount="indefinite" calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1"/>
+    <g transform="scale(1 0.96)" opacity="0.92">
+      <path fill="url(#cloud)" d="M-99 24 Q-105 1 -75 0 C-72 -22 -55 -30 -35 -24 C-20 -70 32 -58 39 -24 Q65 -28 73 -3 C101 -2 108 31 87 35 Q-20 49 -87 36 Q-97 34 -99 24Z"/>
+      <path fill="#fff" opacity=".52" d="M-64 9 Q-55 -15 -30 -12 Q-5 -47 20 -17 Q-5 -30 -21 1 Q-45 -9 -64 9Z"/>
+    </g>
+  </g>
+<g transform="translate(1740 560)">
+    <animateTransform attributeName="transform" type="translate" values="1740 560;1778 551.64;1740 560;1702 568.36;1740 560" keyTimes="0;0.25;0.5;0.75;1" dur="38s" begin="-4s" repeatCount="indefinite" calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1"/>
+    <g transform="scale(-0.75 0.57)" opacity="0.82">
+      <path fill="url(#cloud)" d="M-99 24 Q-105 1 -75 0 C-72 -22 -55 -30 -35 -24 C-20 -70 32 -58 39 -24 Q65 -28 73 -3 C101 -2 108 31 87 35 Q-20 49 -87 36 Q-97 34 -99 24Z"/>
+      <path fill="#fff" opacity=".52" d="M-64 9 Q-55 -15 -30 -12 Q-5 -47 20 -17 Q-5 -30 -21 1 Q-45 -9 -64 9Z"/>
+    </g>
+  </g>
+<g transform="translate(210 640)">
+    <animateTransform attributeName="transform" type="translate" values="210 640;244 632.52;210 640;176 647.48;210 640" keyTimes="0;0.25;0.5;0.75;1" dur="34s" begin="-21s" repeatCount="indefinite" calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1"/>
+    <g transform="scale(-0.85 0.77)" opacity="0.86">
+      <path fill="url(#cloud)" d="M-99 24 Q-105 1 -75 0 C-72 -22 -55 -30 -35 -24 C-20 -70 32 -58 39 -24 Q65 -28 73 -3 C101 -2 108 31 87 35 Q-20 49 -87 36 Q-97 34 -99 24Z"/>
+      <path fill="#fff" opacity=".52" d="M-64 9 Q-55 -15 -30 -12 Q-5 -47 20 -17 Q-5 -30 -21 1 Q-45 -9 -64 9Z"/>
+    </g>
+  </g>
+</svg>

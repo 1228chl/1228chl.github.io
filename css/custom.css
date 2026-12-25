@@ -410,16 +410,77 @@ h6::before {
 /* ============================================================
  * 全站背景
  * 亮色：蓝天、白云与太阳；暗色：深夜星空与带环行星。
- * 云层、太阳、星点与行星的漂浮由 sky-day.svg / starry-night.svg 内的 SMIL 动画驱动；
- * 夜间再叠加一层缓慢漂移的极光星云（CSS transform，GPU 合成）。
+ * 远景、天体、近云 / 极光分开定位。天体的中心由视口决定，不随 cover 裁切。
  * 生成脚本：tools/generate-starfield.js
  * ============================================================ */
 #web_bg {
+  --sky-x: 0;
+  --sky-y: 0;
+  --orb-size: clamp(250px, min(43vh, 29vw), 940px);
+  --orb-x: 83%;
+  --orb-y: clamp(126px, 20vh, 360px);
+  inset: -4px;
+  width: auto;
+  height: auto;
+  overflow: hidden;
   background-image: url('/img/background/sky-day.svg') !important;
   background-color: #8fc3f6;
   background-size: cover;
   background-position: center;
-  background-attachment: fixed;
+  background-attachment: local;
+}
+
+#web_bg, #web_bg::before, #web_bg::after, #bg-particles {
+  transition: translate 1.2s cubic-bezier(.2, .65, .3, 1);
+}
+
+@media (min-width: 769px) and (prefers-reduced-motion: no-preference) {
+  #web_bg {
+    translate: calc(var(--sky-x) * 2px) calc(var(--sky-y) * 2px);
+  }
+  #web_bg::after {
+    translate: calc(var(--sky-x) * 10px) calc(var(--sky-y) * 10px);
+  }
+  [data-theme='dark'] #web_bg::after {
+    translate: calc(var(--sky-x) * 3px) calc(var(--sky-y) * 3px);
+  }
+}
+
+#web_bg::before {
+  content: '';
+  position: absolute;
+  left: var(--orb-x);
+  top: var(--orb-y);
+  width: var(--orb-size);
+  aspect-ratio: 1;
+  translate: calc(-50% + var(--sky-x) * 6px) calc(-50% + var(--sky-y) * 6px);
+  background: url('/img/sky/sun.svg') center / contain no-repeat;
+  animation: sky-float 28s ease-in-out infinite, sky-spin 180s linear infinite;
+}
+
+#web_bg::after {
+  content: '';
+  position: absolute;
+  inset: -14px;
+  background: url('/img/sky/clouds.svg') center / cover no-repeat;
+  pointer-events: none;
+}
+
+@keyframes sky-float {
+  0%, 100% { transform: translateY(-3%); }
+  50% { transform: translateY(3%); }
+}
+
+@keyframes sky-spin {
+  to { rotate: 1turn; }
+}
+
+@media (max-width: 768px), (orientation: portrait) {
+  #web_bg {
+    --orb-x: 76%;
+    --orb-y: clamp(96px, 12.5svh, 142px);
+    --orb-size: clamp(190px, min(68vw, 33svh), 330px);
+  }
 }
 
 [data-theme='dark'] #web_bg {
@@ -427,17 +488,17 @@ h6::before {
   background-color: #070b18;
 }
 
-/* 去掉主题在暗色模式给背景盖的 70% 黑色遮罩，否则夜空被压黑 */
+/* 覆盖主题原有的全屏深色遮罩。 */
 [data-theme='dark'] #web_bg::before {
-  display: none !important;
+  inset: var(--orb-y) auto auto var(--orb-x);
+  width: var(--orb-size);
+  height: auto;
+  background: url('/img/sky/planet.svg') center / contain no-repeat;
+  animation: sky-float 26s ease-in-out infinite;
 }
 
 [data-theme='dark'] #web_bg::after {
-  content: '';
-  position: absolute;
   inset: -25% -15%;
-  z-index: 0;
-  pointer-events: none;
   background:
     radial-gradient(32% 44% at 16% 22%, rgba(146, 124, 222, .34) 0%, rgba(146, 124, 222, 0) 70%),
     radial-gradient(28% 42% at 84% 26%, rgba(96, 140, 232, .30) 0%, rgba(96, 140, 232, 0) 72%),
@@ -471,15 +532,28 @@ h6::before {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-theme='dark'] #web_bg::after {
+  #web_bg, #web_bg::before, #web_bg::after, #bg-particles {
+    transition: none;
+  }
+  #web_bg.bg-animation,
+  #web_bg::before,
+  #web_bg::after {
     animation: none !important;
+  }
+  #web_bg {
+    background-image: url('/img/sky/still-day.svg') !important;
+  }
+  [data-theme='dark'] #web_bg {
+    background-image: url('/img/sky/still-night.svg') !important;
+  }
+  #web_bg::after { background-image: none; }
+  [data-theme='dark'] #web_bg::after {
     transform: translate3d(0, 0, 0) scale(1.03);
   }
 }
 
 /* ============================================================
- * 顶部导航栏：固定在视口顶部，全程透明（滚动后也不出现底色 / 毛玻璃）
- * 文字颜色按亮暗模式统一，避免透明后落到卡片上看不清。
+ * 顶部导航栏：首屏透出天空，标题接近时只淡入背板，文字与菜单保持清晰。
  * ============================================================ */
 #page-header #nav,
 #page-header.nav-fixed #nav,
@@ -496,6 +570,38 @@ h6::before {
   -webkit-backdrop-filter: none !important;
   transform: none !important;
   transition: opacity .4s ease;
+}
+
+#page-header #nav::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: rgba(241, 248, 255, .74);
+  border-bottom: 1px solid rgba(49, 85, 120, .09);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+
+[data-theme='dark'] #page-header #nav::before {
+  background: rgba(14, 23, 45, .76);
+  border-bottom-color: rgba(196, 218, 255, .12);
+}
+
+#page-header #nav.nav-glass::before {
+  opacity: 1;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  #page-header #nav::before { background: #f1f8ff; }
+  [data-theme='dark'] #page-header #nav::before { background: #101a31; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #page-header #nav::before { transition: none; }
 }
 
 #page-header #nav #blog-info,
@@ -563,10 +669,61 @@ h6::before {
   }
 }
 
-@media screen and (min-width: 2000px) {
-  #post-info.post-heading {
-    max-width: 60%;
+/* 桌面视口按 720p / 1080p / 1440p / 2160p 校准，档位之间连续缩放。
+ * 保留主题的 60px 导航高度，避免遮挡锚点和吸顶目录。 */
+@media screen and (min-width: 901px) {
+  :root {
+    --global-font-size: clamp(15px, 10px + .375vw, 24px);
+    --layout-width: clamp(1160px, 640px + 40vw, 2176px);
+    --hero-height: clamp(310px, 40vh, 800px);
   }
+
+  #page-header.full_page,
+  #page-header.not-home-page {
+    height: var(--hero-height);
+  }
+
+  #page-header.full_page #site-info,
+  #page-header.not-home-page #page-site-info {
+    top: 50%;
+    translate: 0 -50%;
+  }
+
+  #page-header #nav {
+    padding-inline: clamp(30px, 2.6vw, 96px);
+    line-height: 1.5;
+  }
+
+  #nav .menus_items .menus_item { padding-left: .8em; }
+  #content-inner.layout:not(.hide-aside),
+  #post-info.post-heading {
+    max-width: var(--layout-width);
+    padding-inline: 1em;
+  }
+
+  #content-inner.layout > div:first-child { min-width: 0; }
+  #content-inner.layout > div:first-child:not(.nc) { padding: 3em 2.55em; }
+  #recent-posts .recent-post-item {
+    height: 16em;
+    margin-bottom: 1.3em;
+  }
+  #recent-posts .recent-post-item > .recent-post-info { padding-inline: 2em; }
+  #aside-content .card-widget { padding: 1.25em 1.4em; }
+  #page .taxonomy-index-grid { grid-template-columns: repeat(auto-fit, minmax(17em, 1fr)); }
+}
+
+/* 块级公式可能撑破两行摘要，给标题和元数据留足空间。 */
+@media screen and (min-width: 769px) {
+  #recent-posts .recent-post-info > .content {
+    max-height: 4em;
+    overflow: hidden;
+  }
+}
+
+@media screen and (max-width: 900px) {
+  #page-header.full_page { height: clamp(305px, 46svh, 410px); }
+  #page-header.full_page #site-info { top: 48%; }
+  #page-header.not-home-page #page-site-info { top: 55%; }
 }
 
 #post-info.post-heading > * {
@@ -609,6 +766,21 @@ h6::before {
 
 .post-layout #content-inner.layout {
   padding-top: 24px;
+}
+
+/* 与 Butterfly 固定导航的目录跳转偏移一致，给 60px 导航留出 10px 间隙。 */
+#article-container :is(h1, h2, h3, h4, h5, h6)[id] {
+  scroll-margin-top: 70px;
+}
+
+/* 上移的文章标题隔开了页头和正文，主题的 .fixed + .layout 规则无法匹配。 */
+@media screen and (min-width: 900px) {
+  .post-layout #aside-content .sticky_layout {
+    top: 70px;
+  }
+  .post-layout #card-toc .toc-content {
+    max-height: calc(100vh - 170px);
+  }
 }
 
 @media screen and (max-width: 768px) {
@@ -947,8 +1119,27 @@ h6::before {
   initial-value: 0px;
 }
 
-html.vt-active #loading-box {
+html.vt-active #loading-box,
+html.vt-pending #loading-box {
   display: none;
+}
+
+/* 快速响应不闪屏，慢请求显示顶部细进度条，收到内容后再开始过场。 */
+html.vt-pending::after {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, #72baef, #9588e8);
+  transform-origin: left;
+  z-index: 10000;
+  pointer-events: none;
+  animation: vt-wait 8s .18s cubic-bezier(.1, .65, .25, 1) both;
+}
+
+@keyframes vt-wait {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(.94); }
 }
 
 html.vt-forward::view-transition-new(root),
@@ -972,43 +1163,203 @@ html.theme-vt::view-transition-new(root) {
   mix-blend-mode: normal;
 }
 
-/* 旧页面快照作为「遮罩」层：毛玻璃模糊，圆形展开 / 缩回时透出清晰的新页面 */
+html:is(.vt-active, .theme-vt) {
+  --vt-duration: 2.2s;
+  --vt-ease: cubic-bezier(.35, .35, .55, 1);
+}
+
+html.vt-back {
+  --vt-duration: 2s;
+}
+
+/* 只给普通切页分层。背景和导航使用实时的新图层，不参与正文快照的模糊和缩放。 */
+html.vt-active {
+  view-transition-name: none;
+  scroll-behavior: auto;
+}
+
+/* 用透明的页面容器作为 root 快照，避免浏览器的画布底色遮住天空。 */
+html.vt-active #body-wrap { view-transition-name: root; }
+html.vt-active #web_bg { view-transition-name: sky; }
+html.vt-active #bg-particles { view-transition-name: lights; }
+html.vt-active #nav { view-transition-name: navigation; }
+html.vt-active #rightside { view-transition-name: controls; }
+
+html.vt-active::view-transition-group(sky) { z-index: 0; }
+html.vt-active::view-transition-group(lights) { z-index: 1; }
+html.vt-active::view-transition-group(root) {
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: none;
+  animation: none;
+}
+html.vt-active::view-transition-old(root),
+html.vt-active::view-transition-new(root) {
+  height: 100%;
+  object-fit: cover;
+  object-position: left var(--vt-new-top, 0px);
+}
+
+html.vt-active::view-transition-old(root) {
+  object-position: left var(--vt-old-top, 0px);
+}
+
+html.vt-active::view-transition-group(controls),
+html.vt-active::view-transition-group(navigation) { z-index: 4; }
+
+html.vt-active::view-transition-old(sky),
+html.vt-active::view-transition-old(lights),
+html.vt-active::view-transition-old(navigation) {
+  display: none;
+}
+
+html.vt-active::view-transition-new(sky),
+html.vt-active::view-transition-new(lights),
+html.vt-active::view-transition-new(navigation) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* 两张内容快照都有透明区域，反向蒙版防止上页文字透过新卡片。 */
 html.vt-forward::view-transition-old(root),
-html.vt-back::view-transition-old(root) {
-  filter: blur(10px) saturate(1.05);
-  transform: scale(1.04);
+html.vt-back::view-transition-new(root) {
+  mask-image: radial-gradient(circle at var(--vt-x) var(--vt-y),
+    transparent calc(var(--vt-mask-r) * .78), #000 var(--vt-mask-r));
+}
+
+@keyframes vt-inverse {
+  from { --vt-mask-r: 0px; }
+  to { --vt-mask-r: calc(var(--vt-r) * 1.3); }
+}
+
+@keyframes vt-inverse-back {
+  from { --vt-mask-r: calc(var(--vt-r) * 1.3); }
+  to { --vt-mask-r: 0px; }
+}
+
+/* 昼夜交替：晨昏色只覆盖远景。天体在页头原位交替，避免在文章上方叠图。 */
+#web_bg.bg-animation { animation: none; }
+
+html.theme-vt body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  pointer-events: none;
+  background: linear-gradient(160deg, #efbae0, #ffe5b1 56%, #fff5de);
+  animation: vt-twilight var(--vt-duration) both;
+}
+
+html.theme-vt[data-theme='dark'] body::before {
+  background: linear-gradient(155deg, #383567, #6b609a 58%, #bd8596);
+}
+
+html.theme-vt[data-theme='light'] #web_bg::after {
+  animation: vt-clouds var(--vt-duration) both;
+}
+
+html.vt-orb #web_bg::before { view-transition-name: celestial; }
+html.vt-orb::view-transition-group(celestial) {
+  z-index: 2;
+  animation-duration: var(--vt-duration);
+}
+html.vt-orb::view-transition-old(celestial) {
+  animation: vt-orb-set var(--vt-duration) both;
+  mix-blend-mode: normal;
+}
+html.vt-orb::view-transition-new(celestial) {
+  animation: vt-orb-rise var(--vt-duration) both;
+  mix-blend-mode: normal;
+}
+
+@keyframes vt-twilight {
+  0%, 96%, 100% { opacity: 0; }
+  25% { opacity: .7; }
+  60% { opacity: .3; }
+}
+@keyframes vt-clouds {
+  0%, 38% { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes vt-orb-set {
+  from { opacity: 1; scale: 1; }
+  42%, to { opacity: 0; scale: .55; }
+}
+@keyframes vt-orb-rise {
+  0%, 32% { opacity: 0; scale: .65; }
+  86%, to { opacity: 1; scale: 1; }
+}
+
+/* 光晕有独立的透明图层，颜色由目标主题决定，中心与羽化带同步。 */
+html:is(.vt-active, .theme-vt) body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  view-transition-name: sky-glow;
+}
+
+html.vt-active { --vt-glow: rgba(255, 238, 193, .21); }
+html.vt-active[data-theme='dark'] { --vt-glow: rgba(157, 163, 255, .17); }
+html.theme-vt { --vt-glow: rgba(255, 208, 136, .36); }
+html.theme-vt[data-theme='dark'] { --vt-glow: rgba(153, 130, 245, .34); }
+
+html:is(.vt-active, .theme-vt)::view-transition-group(sky-glow) {
+  z-index: 3;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--vt-x) var(--vt-y),
+    transparent calc(var(--vt-mask-r) * .77),
+    var(--vt-glow) calc(var(--vt-mask-r) * .89),
+    transparent var(--vt-mask-r));
+  animation: vt-inverse var(--vt-duration) var(--vt-ease) both;
+}
+
+html.vt-back::view-transition-group(sky-glow) {
+  animation-name: vt-inverse-back;
+}
+
+/* 旧画面从清晰原尺寸开始，避免点击瞬间文字突然位移。 */
+html.vt-forward::view-transition-old(root),
+html.vt-back::view-transition-old(root),
+html.theme-vt::view-transition-old(root) {
+  animation: vt-soften var(--vt-duration) linear both;
   transform-origin: var(--vt-x, 50%) var(--vt-y, 50%);
 }
 
-html.vt-forward::view-transition-old(root) {
+@keyframes vt-soften {
+  from { filter: blur(0) saturate(1); transform: scale(1); }
+  20% { filter: blur(3px) saturate(1.01); transform: scale(1.005); }
+  60% { filter: blur(7px) saturate(1.03); transform: scale(1.015); }
+  to { filter: blur(10px) saturate(1.05); transform: scale(1.025); }
+}
+
+html.vt-forward::view-transition-old(root),
+html.theme-vt::view-transition-old(root) {
   z-index: 1;
 }
 
-html.vt-forward::view-transition-new(root) {
+html.vt-forward::view-transition-old(root) {
+  animation: vt-soften var(--vt-duration) linear both,
+    vt-inverse var(--vt-duration) var(--vt-ease) both;
+}
+
+html.vt-forward::view-transition-new(root),
+html.theme-vt::view-transition-new(root) {
   z-index: 2;
-  animation: vt-circle-expand 2.2s cubic-bezier(.32, .72, .36, 1) both;
+  animation: vt-circle-expand var(--vt-duration) var(--vt-ease) both;
 }
 
 html.vt-back::view-transition-new(root) {
   z-index: 1;
+  animation: vt-inverse-back var(--vt-duration) var(--vt-ease) both;
 }
 
 html.vt-back::view-transition-old(root) {
   z-index: 2;
-  animation: vt-circle-shrink 2s cubic-bezier(.32, .72, .36, 1) both;
-}
-
-/* 黑白模式切换：点击处圆形展开新主题，旧主题作为毛玻璃遮罩（与切页过场同一套效果） */
-html.theme-vt::view-transition-old(root) {
-  z-index: 1;
-  filter: blur(10px) saturate(1.05);
-  transform: scale(1.04);
-  transform-origin: var(--vt-x, 50%) var(--vt-y, 50%);
-}
-
-html.theme-vt::view-transition-new(root) {
-  z-index: 2;
-  animation: vt-circle-expand 2.2s cubic-bezier(.32, .72, .36, 1) both;
+  animation: vt-circle-shrink var(--vt-duration) var(--vt-ease) both,
+    vt-soften var(--vt-duration) linear both;
 }
 
 @keyframes vt-circle-expand {
@@ -1037,6 +1388,8 @@ html.theme-vt::view-transition-new(root) {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html.vt-forward::view-transition-old(root),
+  html.theme-vt::view-transition-old(root),
   html.vt-forward::view-transition-new(root),
   html.vt-back::view-transition-old(root),
   html.theme-vt::view-transition-new(root) {
